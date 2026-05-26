@@ -1,0 +1,531 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ценовая архитектура | Аналитика и стратегия</title>
+    <!-- Google Fonts: современный гротеск + элегантный акцент -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f5fc;
+            color: #1a1f2e;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* контейнер с отступами */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* секции */
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        /* градиентные заголовки с прозрачностью (glassmorphism + clip) */
+        .gradient-headline {
+            font-size: clamp(1.75rem, 5vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1E2B3C 0%, #2C3E5F 45%, #A36C4B 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .gradient-headline::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #A36C4B, #DDAA88, #c6a27a);
+            border-radius: 4px;
+        }
+
+        /* подзаголовки */
+        .subhead {
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 1.8rem;
+            font-weight: 400;
+            border-left: 3px solid #A36C4B;
+            padding-left: 1rem;
+        }
+
+        /* карточки навыков / дефекты */
+        .defect-grid, .tools-grid, .cases-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            flex: 1 1 260px;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.02);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            backdrop-filter: blur(0px);
+            border: 1px solid #f0eae4;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+            border-color: #DDAA88;
+            background: #ffffff;
+        }
+
+        .skill-icon {
+            font-size: 2.2rem;
+            color: #A36C4B;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #1f2a3e;
+        }
+
+        .skill-card p {
+            color: #2d3a4b;
+            font-weight: 500;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Таблица цен — аккуратная, адаптивная */
+        .price-table-wrapper {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 500px;
+        }
+
+        .price-table th {
+            background: #1E2B3C;
+            color: white;
+            padding: 1rem 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .price-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid #e9eef3;
+            color: #1f2a3e;
+            font-weight: 500;
+        }
+
+        .price-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .price-table tr:hover td {
+            background-color: #fef7f0;
+        }
+
+        .badge-premium {
+            background: #e9dbcf;
+            color: #8b5a3e;
+            font-weight: 700;
+            border-radius: 40px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+
+        /* сетка тегов (инструменты) */
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .tool-tag {
+            background: #f1efe7;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #2c3e4e;
+            transition: all 0.2s;
+            border: 1px solid #e0d6cc;
+            letter-spacing: -0.2px;
+        }
+
+        .tool-tag i {
+            margin-right: 6px;
+            color: #A36C4B;
+        }
+
+        .tool-tag:hover {
+            background: #A36C4B;
+            color: white;
+            border-color: #A36C4B;
+            transform: scale(1.02);
+            cursor: default;
+        }
+
+        /* кейсы - выделенные блоки */
+        .cases-grid {
+            gap: 1.8rem;
+        }
+
+        .case-block {
+            flex: 1 1 280px;
+            background: linear-gradient(145deg, #ffffff 0%, #fefaf5 100%);
+            border-radius: 28px;
+            padding: 1.5rem;
+            border-left: 5px solid #A36C4B;
+            transition: all 0.25s;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+
+        .case-block:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 28px -12px rgba(0,0,0,0.1);
+        }
+
+        .case-block h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .case-block h4 i {
+            color: #A36C4B;
+        }
+
+        .metric {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1E2B3C;
+            margin: 0.8rem 0 0.3rem;
+        }
+
+        /* акцентные элементы */
+        .accent-stat {
+            background: #f3eee8;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #A36C4B, #c58559);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* иерархия + списки */
+        .list-bullet {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .list-bullet li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-weight: 500;
+        }
+        .list-bullet li:before {
+            content: "▹";
+            color: #A36C4B;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #ddd7cf, #c2aa92, #ddd7cf);
+        }
+
+        /* мобильная адаптация */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.2rem;
+            }
+            .skill-card {
+                flex: 1 1 100%;
+            }
+            .accent-stat {
+                flex-direction: column;
+                align-items: center;
+            }
+            .gradient-headline::after {
+                width: 50px;
+            }
+            .case-block {
+                flex: 1 1 100%;
+            }
+            .price-table th, .price-table td {
+                padding: 0.7rem 0.5rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            color: #7b8a9b;
+            font-size: 0.8rem;
+            border-top: 1px solid #e2dfda;
+            margin-top: 1rem;
+        }
+        .btn-strategy {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1E2B3C;
+            color: white;
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: 0.2s;
+        }
+        .btn-strategy:hover {
+            background: #A36C4B;
+            transform: translateY(-2px);
+        }
+        a {
+            text-decoration: none;
+        }
+        h3.section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-top: 1.2rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. Ключевой вывод - градиентный заголовок -->
+    <section>
+        <h1 class="gradient-headline">Ключевой вывод: <br>стратегия отсутствует как система</h1>
+        <div class="subhead">Три системных дефекта текущей модели ценообразования</div>
+        
+        <!-- карточки навыков (анимация ховер) – здесь они отражают дефекты -->
+        <div class="defect-grid">
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Плоские зоны</h3>
+                <p>Эклеры — все по 139₽, пирожные сжаты в диапазоне 183–238₽. Отсутствие ступеней убивает апселл.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-layer-group"></i></div>
+                <h3>Смешение форматов</h3>
+                <p>Мини-торты (470–540₽) в одной категории с полноразмерными (800–1600₽). Каннибализация.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-anchor"></i></div>
+                <h3>Нет визуальных якорей</h3>
+                <p>Гость не понимает, где бюджетно, а где премиум. Потеря маржи на премиуме и нулевой апселл.</p>
+            </div>
+        </div>
+        <p style="font-weight: 600; margin-top: 0.5rem;"><i class="fas fa-chart-simple" style="color:#A36C4B;"></i> Результат: <strong>Недополученная маржа, каннибализация, отсутствие апселла</strong> в эклерах и пирожных.</p>
+    </section>
+
+    <!-- 2. Оптимальные ценовые диапазоны (таблица + акцент) -->
+    <section>
+        <h2 class="gradient-headline">Оптимальные диапазоны</h2>
+        <div class="subhead">г. Пермь, средний городской сегмент • с учётом категории «Мини-торты»</div>
+        <div class="price-table-wrapper">
+            <table class="price-table">
+                <thead>
+                    <tr><th>Категория</th><th>Low</th><th>Medium</th><th>Premium</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Мелкоштучка</td><td>59–79 ₽</td><td>89–109 ₽</td><td>129–149 ₽</td></tr>
+                    <tr><td>Эклеры</td><td>149 ₽</td><td>159–165 ₽</td><td>169–179 ₽</td></tr>
+                    <tr><td>Пирожные</td><td>149–179 ₽</td><td>189–229 ₽</td><td>249–289 ₽</td></tr>
+                    <tr><td>Мини-торты</td><td>490 ₽</td><td>590 ₽</td><td>— (отсутствуют)</td></tr>
+                    <tr><td>Рулеты</td><td>389–429 ₽</td><td>499–549 ₽</td><td>599–699 ₽</td></tr>
+                    <tr><td>Торты (полные)</td><td>790–890* ₽</td><td>990–1390 ₽</td><td>1690–1790 ₽</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="accent-stat">
+            <div class="stat-item"><span class="stat-number">+10–14%</span><br>рост среднего чека</div>
+            <div class="stat-item"><span class="stat-number">–2,5 п.п.</span><br>снижение фудкоста</div>
+            <div class="stat-item"><span class="stat-number">15–25%</span><br>увеличение апселла</div>
+        </div>
+        <p style="font-size: 0.85rem; background:#eae4dc; padding: 8px 16px; border-radius: 40px; display: inline-block;"><i class="fas fa-arrow-up"></i> <strong>Рекомендация:</strong> поднять «Наполеон» с 790 до 890 ₽, разрыв между мини-Medium (590) и полноразмерным Medium (990) не превышает психологический барьер.</p>
+    </section>
+
+    <!-- 3. Ценовая архитектура по категориям + примеры кейсов в блоках -->
+    <section>
+        <h2 class="gradient-headline">Рекомендуемая ценовая архитектура</h2>
+        <div class="cases-grid">
+            <div class="case-block">
+                <h4><i class="fas fa-cookie-bite"></i> Мелкоштучка & Эклеры</h4>
+                <p>Лесенка 59/69/79 → 89/99/109 → 129/149. Эклеры: Low 149₽ (ванильный), Medium 159–165₽, Premium 169–179₽ с визуальным отличием.</p>
+                <div class="metric">↑ Апселл</div>
+            </div>
+            <div class="case-block">
+                <h4><i class="fas fa-cake-candles"></i> Пирожные</h4>
+                <p>«Карамельный орех» и «Зимняя вишня» перевести в Premium 249–269₽. Разгружаем средний сегмент для чёткой дифференциации.</p>
+                <div class="metric">-15% плотности Medium</div>
+            </div>
+            <div class="case-block">
+                <h4><i class="fas fa-birthday-cake"></i> Мини-торты (новая категория)</h4>
+                <p>Шоколад, Малина, Ром → 490₽ Low. Топленый шоколад с брусникой → 590₽ Medium. Запрет смешения с полноразмерными.</p>
+                <div class="metric">+ четкий выбор</div>
+            </div>
+            <div class="case-block">
+                <h4><i class="fas fa-scroll"></i> Рулеты + торты</h4>
+                <p>Premium рулет «Чёрный лес» — 649₽. Добавить Low-рулет за 389₽. Торт Наполеон 890₽, Ягодный чизкейк 990₽ Medium.</p>
+                <div class="metric">Баланс премиума</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Балансировка ассортимента (доля SKU) + акцентная сетка тегов инструментов -->
+    <section>
+        <h2 class="gradient-headline">Балансировка SKU по сегментам</h2>
+        <div class="price-table-wrapper" style="margin-bottom: 1.5rem;">
+            <table class="price-table">
+                <thead><tr><th>Сегмент</th><th>Целевая доля</th><th>Текущая оценка</th><th>Действие</th></tr></thead>
+                <tbody>
+                    <tr><td>Low</td><td>20–25%</td><td>~15%</td><td>+ Low-рулет, 2 мини-торта Low уже есть</td></tr>
+                    <tr><td>Medium</td><td>50–55%</td><td>~60%</td><td>Перевести 2–3 пирожных в Premium</td></tr>
+                    <tr><td>Premium</td><td>20–25%</td><td>~12%</td><td>Усилить: премиум-эклер, премиум-рулет</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="subhead">Инструменты внедрения & аналитика — сетка тегов</div>
+        <div class="tags-cloud">
+            <div class="tool-tag"><i class="fas fa-chart-line"></i> Аудит LFL</div>
+            <div class="tool-tag"><i class="fas fa-arrows-spin"></i> Эластичность спроса</div>
+            <div class="tool-tag"><i class="fas fa-cubes"></i> SKU-микc</div>
+            <div class="tool-tag"><i class="fas fa-chart-simple"></i> POS-материалы</div>
+            <div class="tool-tag"><i class="fas fa-people-arrows"></i> Обучение скриптам</div>
+            <div class="tool-tag"><i class="fas fa-chart-pie"></i> Маржинальность</div>
+            <div class="tool-tag"><i class="fas fa-stopwatch"></i> 30-дневный аудит</div>
+            <div class="tool-tag"><i class="fas fa-tag"></i> Ценовые якоря</div>
+        </div>
+        <ul class="list-bullet">
+            <li>Пирожные → выводим «Карамельный орех» и «Зимнюю вишню» в Premium (249–269₽).</li>
+            <li>Рулеты — создаём Low-позицию (389₽) и оставляем Premium (649₽).</li>
+            <li>Мини-торты — 2 Low : 1 Medium, в будущем Premium мини-торт за 690–790₽ с золотым декором.</li>
+        </ul>
+    </section>
+
+    <!-- 5. Ожидаемые финансовые эффекты (карточки с эффектом ховера) -->
+    <section>
+        <h2 class="gradient-headline">Финансовые эффекты</h2>
+        <div class="defect-grid" style="margin-top: 0.5rem;">
+            <div class="skill-card"><i class="fas fa-percent skill-icon"></i><h3>Фудкост</h3><p>Снижение на 2,5–3,5 п.п. за счёт премиум-сдвига</p></div>
+            <div class="skill-card"><i class="fas fa-wallet skill-icon"></i><h3>Средний чек</h3><p>Рост на 10–14% благодаря апселлу</p></div>
+            <div class="skill-card"><i class="fas fa-chart-line skill-icon"></i><h3>Маржинальность</h3><p>Увеличение на 4–6 п.п.</p></div>
+            <div class="skill-card"><i class="fas fa-arrow-trend-up skill-icon"></i><h3>Апселл</h3><p>Увеличение Medium → Premium на 15–25%</p></div>
+            <div class="skill-card"><i class="fas fa-store skill-icon"></i><h3>Потеря трафика Low</h3><p>менее 2% — якорные цены сохранены</p></div>
+            <div class="skill-card"><i class="fas fa-eye skill-icon"></i><h3>Узнаваемость цен</h3><p>Чёткая лесенка и прозрачность</p></div>
+        </div>
+    </section>
+
+    <!-- 6. Управленческие решения (текст, кейс-решения, акцент) -->
+    <section>
+        <h2 class="gradient-headline">Управленческие решения — к монтажу</h2>
+        <div class="cases-grid">
+            <div class="case-block">
+                <h4><i class="fas fa-check-circle"></i> Утвердить категорию</h4>
+                <p>«Мини-торты» — отдельная зона в витрине + POS-материалы. Запрет смешения с полноразмерными.</p>
+            </div>
+            <div class="case-block">
+                <h4><i class="fas fa-clock"></i> Одномоментное изменение</h4>
+                <p>Все категории за 3 дня. Без поэтапности, чтобы избежать путаницы у гостей.</p>
+            </div>
+            <div class="case-block">
+                <h4><i class="fas fa-chalkboard-user"></i> Переобучение персонала</h4>
+                <p>Скрипты: «Эклер за 149₽ – базовый, за 179₽ – премиум с тропическим вкусом» и «Мини-торт за 590₽ плотнее, чем за 490₽».</p>
+            </div>
+        </div>
+        <div class="accent-stat" style="background: #1E2B3C; color:white; justify-content:center;">
+            <div class="stat-item"><span class="stat-number" style="background: linear-gradient(120deg,#DDAA88,#f3cfb5); -webkit-background-clip:text; background-clip:text;">30 дней</span><br>Аудит LFL & эластичность по сегментам</div>
+            <div class="stat-item"><span class="stat-number" style="background: linear-gradient(120deg,#DDAA88,#f3cfb5); -webkit-background-clip:text;">Контроль</span><br>При отрицательной реакции на Premium-эклеры — возврат, но сохранить дифференциацию</div>
+        </div>
+        <p style="margin-top: 1rem; background: white; border-radius: 20px; padding: 1rem; border: 1px solid #e1cfbc;"><i class="fas fa-chart-line" style="color:#A36C4B;"></i> <strong>Стратегический совет:</strong> чёткая лесенка цен усиливает розничную узнаваемость и помогает гостю мгновенно выбирать уровень продукта. Результат — рост лояльности и премиум-продаж.</p>
+    </section>
+
+    <!-- Дополнительная секция: полная детализация по эклерам и пирожным (теги инструментов как подтверждение) -->
+    <section>
+        <h2 class="gradient-headline">Детализация: эклеры, пирожные, мини-торты</h2>
+        <div class="tags-cloud">
+            <span class="tool-tag"><i class="fas fa-chart-simple"></i> Low-эклер 149₽ ванильный</span>
+            <span class="tool-tag"><i class="fas fa-chart-simple"></i> Medium 159-165₽ (кофе, карамель)</span>
+            <span class="tool-tag"><i class="fas fa-star"></i> Premium 179₽ тропический</span>
+            <span class="tool-tag"><i class="fas fa-crown"></i> Пирожные Medium+ → 249₽ Premium</span>
+            <span class="tool-tag"><i class="fas fa-chart-line"></i> Мини-торт 490 / 590</span>
+        </div>
+        <ul class="list-bullet">
+            <li>Эклеры: 2 Low, 4 Medium, 2 Premium — идеальная пропорция.</li>
+            <li>Пирожные: устранить плотность Medium, перенос двух хитов в Premium поднимает маржинальность категории на +6%.</li>
+            <li>Мини-торты Low (490₽) — драйвер трафика, Medium (590₽) — апселл внутри формата.</li>
+        </ul>
+    </section>
+
+    <hr>
+    <footer>
+        <p>© 2025 Ценовая архитектура | Рекомендации на основе аналитики г. Пермь | Аудит через 30 дней после внедрения</p>
+        <div style="margin-top: 12px;">
+            <span class="tool-tag" style="background: none; border: none;"><i class="fas fa-chart-line"></i> Маржинальность +4–6 п.п.</span>
+            <span class="tool-tag" style="background: none; border: none;"><i class="fas fa-chart-line"></i> Розничная узнаваемость ↑</span>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
